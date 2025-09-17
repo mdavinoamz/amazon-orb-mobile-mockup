@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORB Mobile - Your Regulars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            background: #f3f3f3;
+            line-height: 1.4;
+        }
+
+        .mobile-container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .mobile-header {
+            background: #232f3e;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .cart-icon {
+            background: #FF9900;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .success-banner {
+            background: #067d62;
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 16px;
+        }
+
+        /* Your Regulars Widget */
+        .regulars-widget {
+            background: #fff8f0;
+            border: 2px solid #FF9900;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            cursor: pointer;
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #232f3e;
+        }
+
+        .widget-subtitle {
+            color: #666;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .preview-items {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+
+        .preview-item {
+            min-width: 50px;
+            height: 50px;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            overflow: hidden;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .widget-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .widget-info {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .cta-button {
+            background: #FF9900;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* ORB Bundle Page */
+        .orb-page {
+            display: none;
+        }
+
+        .orb-page.active {
+            display: block;
+        }
+
+        .page-header {
+            padding: 16px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .bundle-summary {
+            background: #f8f8f8;
+            padding: 16px;
+            margin: 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bundle-info {
+            font-size: 14px;
+        }
+
+        .bundle-count {
+            font-weight: bold;
+        }
+
+        .bundle-desc {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .total-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #B12704;
+        }
+
+        .bundle-items {
+            padding: 0 16px;
+        }
+
+        .bundle-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            padding: 16px;
+        }
+
+        .item-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .item-image {
+            width: 60px;
+            height: 60px;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-image img:not([src]), .item-image img[src=""] {
+            display: none;
+        }
+
+        .item-image img:not([src])::after, .item-image img[src=""]::after {
+            content: attr(alt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 9px;
+            color: #666;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 14px;
+            color: #0066c0;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .item-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #B12704;
+            margin-bottom: 4px;
+        }
+
+        .last-ordered {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .swap-button {
+            background: #fff;
+            color: #0066c0;
+            border: 1px solid #0066c0;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .qty-display {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Mobile Bottom Sheet */
+        .bottom-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 16px 16px 0 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .bottom-sheet.active {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            margin: 12px auto 20px;
+        }
+
+        .sheet-content {
+            padding: 0 20px 20px;
+        }
+
+        .sheet-header {
+            margin-bottom: 20px;
+        }
+
+        .sheet-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .comparison-cards {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .product-card {
+            min-width: 140px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            background: white;
+        }
+
+        .product-card.recommended {
+            border-color: #FF9900;
+            background: #fff8f0;
+        }
+
+        .recommendation-badge {
+            background: #FF9900;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 9px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .card-image {
+            width: 80px;
+            height: 80px;
+            background: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-size: 12px;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        .card-price {
+            font-size: 14px;
+            font-weight: bold;
+            color: #B12704;
+            margin-bottom: 4px;
+        }
+
+        .savings-highlight {
+            color: #067d62;
+            font-weight: bold;
+            font-size: 10px;
+        }
+
+        .swap-action-btn {
+            background: #FF9900;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .sheet-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 999;
+        }
+
+        .sheet-overlay.active {
+            display: block;
+        }
+
+        /* Sticky Checkout */
+        .checkout-section {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            border-top: 1px solid #ddd;
+            padding: 16px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        .total-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .total-info {
+            font-size: 16px;
+        }
+
+        .total-amount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #B12704;
+        }
+
+        .savings-info {
+            font-size: 12px;
+            color: #067d62;
+        }
+
+        .one-click-buy {
+            background: #FF9900;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .delivery-info {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #666;
+        }
+
+        .success-toast {
+            position: fixed;
+            top: 60px;
+            left: 16px;
+            right: 16px;
+            background: #067d62;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            z-index: 1001;
+            transform: translateY(-100px);
+            transition: transform 0.3s ease;
+        }
+
+        .success-toast.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="showPostAddPage()" id="backBtn" style="display: none;">←</button>
+                <div class="logo">amazon</div>
+            </div>
+            <div class="cart-icon">🛒 3</div>
+        </div>
+
+        <!-- Post Add-to-Cart Success Page -->
+        <div id="postAddPage">
+            <div class="success-banner">
+                ✓ Added to Cart: Herbal Essences Shampoo
+            </div>
+
+            <div class="content">
+                <h2 style="margin-bottom: 16px;">Continue Shopping</h2>
+                
+                <!-- Your Regulars Widget -->
+                <div class="regulars-widget" onclick="showORBPage()">
+                    <div class="widget-header">
+                        <div>
+                            <div class="widget-title">🔄 Your regulars</div>
+                            <div class="widget-subtitle">Items you buy regularly</div>
+                        </div>
+                        <div style="font-size: 20px; color: #FF9900;">→</div>
+                    </div>
+                    
+                    <div class="preview-items">
+                        <div class="preview-item">☕</div>
+                        <div class="preview-item">📄</div>
+                        <div class="preview-item">🍪</div>
+                        <div class="preview-item">+5</div>
+                    </div>
+                    
+                    <div class="widget-footer">
+                        <div class="widget-info">8 items • 2 weeks ago</div>
+                        <button class="cta-button">Reorder</button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <h3 style="margin-bottom: 12px;">Recommended</h3>
+                    <div style="display: flex; gap: 12px; overflow-x: auto;">
+                        <div style="min-width: 120px; border: 1px solid #ddd; padding: 12px; border-radius: 8px;">
+                            <div class="item-image" style="width: 100%; height: 80px; margin-bottom: 8px;">🔌</div>
+                            <div style="font-size: 12px; margin-bottom: 4px;">Wireless Charger</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #B12704;">$24.99</div>
+                        </div>
+                        <div style="min-width: 120px; border: 1px solid #ddd; padding: 12px; border-radius: 8px;">
+                            <div class="item-image" style="width: 100%; height: 80px; margin-bottom: 8px;">📱</div>
+                            <div style="font-size: 12px; margin-bottom: 4px;">Phone Case</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #B12704;">$19.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORB Bundle Page -->
+        <div id="orbPage" class="orb-page">
+            <div class="page-header">
+                <div class="page-title">Your regulars</div>
+                <div class="page-subtitle">Ready for quick reorder</div>
+            </div>
+
+            <div class="bundle-summary">
+                <div class="bundle-info">
+                    <div class="bundle-count">8 items in bundle</div>
+                    <div class="bundle-desc">Last 6 months</div>
+                </div>
+                <div class="total-price">$127.84</div>
+            </div>
+
+            <div class="bundle-items">
+                <div class="bundle-item">
+                    <div class="item-row">
+                        <div class="item-image">☕</div>
+                        <div class="item-details">
+                            <div class="item-title">Starbucks Pike Place Coffee, Ground, 12oz</div>
+                            <div class="item-price">$8.99</div>
+                            <div class="last-ordered">2 weeks ago • 6 times</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="swap-button" onclick="showSwapSheet('coffee')">Swap</button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                            <div class="qty-display">2</div>
+                            <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bundle-item">
+                    <div class="item-row">
+                        <div class="item-image">📄</div>
+                        <div class="item-details">
+                            <div class="item-title">Amazon Basics Copy Paper, 500 Sheets</div>
+                            <div class="item-price">$12.49</div>
+                            <div class="last-ordered">3 weeks ago • 4 times</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="swap-button" onclick="showSwapSheet('paper')">Swap</button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                            <div class="qty-display">1</div>
+                            <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bundle-item">
+                    <div class="item-row">
+                        <div class="item-image">🍪</div>
+                        <div class="item-details">
+                            <div class="item-title">KIND Bars Variety Pack, 12 Count</div>
+                            <div class="item-price">$16.99</div>
+                            <div class="last-ordered">1 week ago • 8 times</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="swap-button" onclick="showSwapSheet('snacks')">Swap</button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                            <div class="qty-display">3</div>
+                            <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bundle-item">
+                    <div class="item-row">
+                        <div class="item-image">🧴</div>
+                        <div class="item-details">
+                            <div class="item-title">Tide Liquid Laundry Detergent, 64 loads</div>
+                            <div class="item-price">$18.97</div>
+                            <div class="last-ordered">4 weeks ago • 3 times</div>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="swap-button" onclick="showSwapSheet('detergent')">Swap</button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQty(this, -1)">-</button>
+                            <div class="qty-display">1</div>
+                            <button class="qty-btn" onclick="updateQty(this, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height: 120px;"></div> <!-- Spacer for sticky checkout -->
+            </div>
+
+            <div class="checkout-section">
+                <div class="total-summary">
+                    <div class="total-info">
+                        <div class="total-amount">$127.84</div>
+                        <div class="savings-info">Save $23.16</div>
+                    </div>
+                </div>
+                <button class="one-click-buy">🚀 Buy now with 1-Click</button>
+                <div class="delivery-info">Ships to default address • Arrives tomorrow</div>
+            </div>
+        </div>
+
+        <!-- Bottom Sheet Overlay -->
+        <div class="sheet-overlay" id="sheetOverlay" onclick="closeSwapSheet()"></div>
+
+        <!-- Swap Bottom Sheet -->
+        <div class="bottom-sheet" id="swapSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-content">
+                <div class="sheet-header">
+                    <div class="sheet-title">Swap for similar</div>
+                    <div style="font-size: 14px; color: #666;">Choose a better option</div>
+                </div>
+                
+                <div class="comparison-cards">
+                    <div class="product-card">
+                        <div class="card-image" id="currentImage">☕</div>
+                        <div class="card-title" id="currentProduct">Current Product</div>
+                        <div class="card-price" id="currentPrice">$8.99</div>
+                        <div style="font-size: 10px; color: #666;">Your usual</div>
+                    </div>
+                    
+                    <div class="product-card recommended">
+                        <div class="recommendation-badge">BETTER</div>
+                        <div class="card-image" id="recommendedImage">☕</div>
+                        <div class="card-title" id="recommendedProduct">Recommended</div>
+                        <div class="card-price" id="recommendedPrice">$7.99</div>
+                        <div class="savings-highlight" id="savings">Save $1.00</div>
+                        <button class="swap-action-btn" onclick="performSwap()">Swap in bundle</button>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; padding: 12px; background: #f8f8f8; border-radius: 8px; font-size: 12px;">
+                    <strong>Why this is better:</strong>
+                    <div style="margin-top: 8px; color: #666;">
+                        • Better value • Higher ratings • Same delivery
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div class="success-toast" id="successToast">
+            ✓ Item swapped in your bundle!
+        </div>
+    </div>
+
+    <script>
+        function showORBPage() {
+            document.getElementById('postAddPage').style.display = 'none';
+            document.getElementById('orbPage').classList.add('active');
+            document.getElementById('backBtn').style.display = 'block';
+        }
+
+        function showPostAddPage() {
+            document.getElementById('orbPage').classList.remove('active');
+            document.getElementById('postAddPage').style.display = 'block';
+            document.getElementById('backBtn').style.display = 'none';
+        }
+
+        function showSwapSheet(productType) {
+            const products = {
+                coffee: {
+                    current: { name: 'Starbucks Pike Place', price: '$8.99', emoji: '☕' },
+                    recommended: { name: 'Amazon Fresh Dark Roast', price: '$7.99', savings: 'Save $1.00', emoji: '☕' }
+                },
+                paper: {
+                    current: { name: 'Amazon Basics Paper', price: '$12.49', emoji: '📄' },
+                    recommended: { name: 'HP Printer Paper', price: '$11.99', savings: 'Save $0.50', emoji: '📄' }
+                },
+                snacks: {
+                    current: { name: 'KIND Bars Variety', price: '$16.99', emoji: '🍪' },
+                    recommended: { name: 'RXBAR Protein Bars', price: '$15.99', savings: 'Save $1.00', emoji: '🍪' }
+                },
+                detergent: {
+                    current: { name: 'Tide Liquid Detergent', price: '$18.97', emoji: '🧴' },
+                    recommended: { name: 'Amazon Brand Detergent', price: '$14.99', savings: 'Save $3.98', emoji: '🧴' }
+                }
+            };
+
+            const product = products[productType];
+            document.getElementById('currentProduct').textContent = product.current.name;
+            document.getElementById('currentPrice').textContent = product.current.price;
+            document.getElementById('currentImage').textContent = product.current.emoji;
+            document.getElementById('recommendedProduct').textContent = product.recommended.name;
+            document.getElementById('recommendedPrice').textContent = product.recommended.price;
+            document.getElementById('recommendedImage').textContent = product.recommended.emoji;
+            document.getElementById('savings').textContent = product.recommended.savings;
+            
+            document.getElementById('sheetOverlay').classList.add('active');
+            document.getElementById('swapSheet').classList.add('active');
+        }
+
+        function closeSwapSheet() {
+            document.getElementById('sheetOverlay').classList.remove('active');
+            document.getElementById('swapSheet').classList.remove('active');
+        }
+
+        function performSwap() {
+            closeSwapSheet();
+            
+            const toast = document.getElementById('successToast');
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function updateQty(btn, change) {
+            const qtyDisplay = btn.parentNode.querySelector('.qty-display');
+            const currentQty = parseInt(qtyDisplay.textContent);
+            const newQty = Math.max(1, currentQty + change);
+            qtyDisplay.textContent = newQty;
+        }
+
+        // Prevent body scroll when sheet is open
+        document.getElementById('swapSheet').addEventListener('touchmove', (e) => {
+            e.stopPropagation();
+        });
+
+
+    </script>
+</body>
+</html>
