@@ -326,20 +326,33 @@
         .bottom-sheet {
             position: fixed;
             bottom: 0;
-            left: 0;
-            right: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(100%);
+            width: 100%;
+            max-width: 414px;
             background: white;
             border-radius: 16px 16px 0 0;
             box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-            transform: translateY(100%);
             transition: transform 0.3s ease;
             z-index: 1000;
             max-height: 80vh;
             overflow-y: auto;
         }
 
+        @media (max-width: 414px) {
+            .bottom-sheet {
+                left: 0;
+                transform: translateY(100%);
+                width: 100%;
+            }
+            
+            .bottom-sheet.active {
+                transform: translateY(0);
+            }
+        }
+
         .bottom-sheet.active {
-            transform: translateY(0);
+            transform: translateX(-50%) translateY(0);
         }
 
         .sheet-handle {
